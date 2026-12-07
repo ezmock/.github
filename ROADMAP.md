@@ -2,28 +2,23 @@
 
 **Mock APIs. Build independently.**
 
-Updated 2026-11-18 · Maintained by ezSoft Technologies Inc. in the [ezMock GitHub organization](https://github.com/ezmock)
+Updated 2026-12-06 · Maintained by ezSoft Technologies Inc. in the [ezMock GitHub organization](https://github.com/ezmock)
 
-EZMock lets developers build API-driven features before the backend is ready. Apps
-keep their HTTP clients, API services, DTOs, repositories, and UI. Developers bundle
-JSON routes and fixtures, start EZMock during development, and give the returned
-base URL to their existing client. Switching to a live backend changes the URL in
-the host's network configuration. The same feature code can keep working when the
-API contract stays the same.
+EZMock lets developers exercise their app's HTTP client against a fixture-backed server on the device. Android, iOS and Flutter have stable releases. The next milestone focuses on the time between installing an SDK and getting the first useful response from a project's own fixtures.
 
-## Release and implementation status
+## Delivered baseline
 
-| Repository | Current implementation | Status and distribution |
+| Status | Deliverable | What is available |
 | --- | --- | --- |
-| [`ezmock-android`](https://github.com/ezmock/ezmock-android) | Kotlin SDK with an embedded HTTP server and optional Compose controls | Stable `io.ezmock:ezmock-android:1.0.0` on Maven Central. Native Android and the Android host of a KMP app can use the same artifact. |
-| [`ezmock-ios`](https://github.com/ezmock/ezmock-ios) | Swift package with an embedded HTTP server and optional SwiftUI controls | Stable `v1.0.0` Git tag with SwiftPM product `EZMock`. Installation requires authorized repository access while it remains private. Supports native iOS and the iOS host of a KMP app. |
-| [`ezmock-flutter`](https://github.com/ezmock/ezmock-flutter/tree/develop) | Independent Dart runtime, embedded HTTP server, and optional Flutter controls | Source preview for mobile and desktop. The package is `ezmock_flutter`. Its manifest sets `publish_to: none`, and pub.dev distribution is deferred. |
-| [`ezmock-kmp`](https://github.com/ezmock/ezmock-kmp/tree/develop) | Shared Kotlin starter using Ktor `MockEngine` on Android, iOS, and JVM targets | Unpublished and deferred until after Flutter. A dedicated Kotlin distribution depends on a use case beyond the existing native SDKs. |
-| `ezmock-spec` | Private, versioned contract for manifests, runtime behavior, and conformance | Stable `v1.0.0` tag. SDKs keep their own reviewed pins. Maintainers use the contract during development and verification. |
-| [`ezmock-nuxt`](https://github.com/ezmock/ezmock-nuxt) | Documentation website repository | README placeholder. Website implementation remains a later phase. |
+| Complete | Android 1.1.1 | Client-independent embedded server, scenario selection and request inspection for Android apps, including Android hosts of KMP projects. |
+| Complete | iOS 1.1.1 | Client-independent embedded server, scenario selection and request inspection for native iOS apps and KMP iOS hosts. |
+| Complete | Flutter 1.1.2 | The `ezmock` package on pub.dev runs its own Dart server on mobile and desktop. |
+| Complete | Specification 1.1.0 | Route manifest schema version 2 groups outcomes by endpoint. Success and failure scenarios can share defaults and override status, fixture or delay per route. The conformance corpus and maintainer validator already exist. |
+| Complete | Developer controls | The scenario sheet reflects configured choices, with a default fallback. The request inspector shows traffic received by the local server. SDK examples demonstrate both controls. |
+| Complete | Host adoption | Jokerary exercises the published native SDKs, including both hosts of its KMP app. Jokerary Flutter exercises the Dart SDK. |
+| Complete | Distribution and website | Android ships through Maven Central, iOS through SwiftPM tags and Flutter through pub.dev. The public website and admin dashboard are live. |
 
-SDK versions, the manifest's `schemaVersion`, and conformance result formats
-are versioned independently. A new spec tag does not change an installed SDK.
+The app supplies the loopback URL returned at startup to its existing client. A real backend URL belongs to the host app. The current manifest's required `baseUrl` has a separate role in logical-origin matching. Removing it from examples alone would leave those examples incompatible with released SDKs.
 
 ## Architecture in use
 
@@ -54,29 +49,7 @@ and SwiftUI demos use the shared Kotlin implementation, including the
 `latency` scenario. Developers using KMP can use the stable Android and iOS
 SDKs in their respective hosts and pass the returned URL to shared client code.
 
-## What developers can use today
-
-| Capability | Android and iOS stable | Flutter preview | KMP starter |
-| --- | --- | --- | --- |
-| Startup and client integration | `EZMock.start(context)` on Android and `try await EZMock.start()` on iOS. Existing clients accept the returned URL. Explicit server owners are available for independent sessions. | `await EZMock.start()` with the host's existing client, such as Dio or `package:http`. | `HttpClient(mock.engine())` for Ktor. The app selects its live engine separately. |
-| Routes and responses | V1 JSON manifests, path parameters, query constraints, deterministic precedence, and fixtures for GET, POST, PUT, PATCH, DELETE, HEAD, and OPTIONS. | The Dart runtime implements those routes and methods, with checks against the shared contract still to be recorded for release. | Implements fixture-backed method/path/query matching and named scenarios in the starter. |
-| Failure and latency | Configured HTTP errors, response delays, offline and timeout simulation, and fail-closed 404s. | Configured status, delay and transport failure behavior through the Dart server. | Configured delays, status and mock transport exceptions. |
-| Scenario selection | Named, status, and success/failure selectors. Android offers optional persistence. App-wide iOS startup remembers selection by default. | Named, status, and success/failure selectors, with remembered selection by default. | Mutable scenario name with default-route fallback. |
-| Development UI | Optional scenario and Requests controls in the same SDK artifact or package. | Optional Flutter scenario and Requests controls in the same package. | Example scenario selectors. |
-
-Successful write requests return the configured acknowledgment. Static fixtures
-remain unchanged, so host apps update their own list or form state as they
-would with a real API. The mobile and desktop Flutter example uses a Users
-feature with read, create, edit, and delete flows, including a connected
-PATCH/PUT selector. Android and iOS also ship Users examples with their
-optional scenario and inspection controls.
-
-Request inspection shows exchanges that reach the embedded server. The
-in-memory history is bounded and shows details such as method, path, selected
-scenario, timing, status, headers, and JSON previews. Authentication and cookie
-headers are redacted. URLs and bodies can still contain app data, so use
-synthetic fixtures and development requests. Live calls, cache hits, and UI
-actions do not appear in this history.
+SDK versions, manifest `schemaVersion` and conformance result formats evolve independently. Static write fixtures return acknowledgments. The host owns subsequent application state.
 
 ### Adoption guides
 
@@ -89,78 +62,35 @@ actions do not appear in this history.
   [iOS SDK guide](https://github.com/ezmock/ezmock-ios)
 - **Flutter** requires Flutter 3.50+ and Dart 3.14+ below 4.0. The runtime and
   controls are implemented in Dart, and the package depends on neither native
-  EZMock SDK. Try a local checkout or an accessible Git revision.
-  [Flutter SDK guide](https://github.com/ezmock/ezmock-flutter/tree/develop)
+  EZMock SDK. Install the published `ezmock` package from pub.dev.
+  [Flutter package and installation guide](https://pub.dev/packages/ezmock)
+
+## Next milestone — fixture authoring and host integration
+
+Work through the passes in order. A pass is complete when its acceptance criteria work through the documented developer entry point. Proposed CLI commands below describe the intended interface.
+
+| Pass | Status | Deliverable | Acceptance criteria |
+| --- | --- | --- | --- |
+| 1 | Implemented and verified locally | Standalone offline `ezmock check` (`-c`, `--check`) | From a project root, discover the manifest or accept an explicit path. Validate the released schema, scenario and route rules, fixture references and JSON bodies. Report actionable file and field locations and return a failing exit code for invalid input. Run against the three SDK examples and positive and negative conformance cases. Installation and execution work without a private specification checkout or an SDK build. |
+| 2 | Implemented and verified locally | Make manifest `baseUrl` optional | Specify how relative routes match when the field is absent and preserve scheme, host and effective-port matching when explicitly supplied. Cover both forms in conformance, update all three parsers and the checker, then update guides, examples and website snippets. Newly generated manifests may omit the field once their target SDK supports that contract. Decide eventual removal separately from making it optional. |
+| 2a | Ready to start | Move the CLI to a private `ezmock-cli` repository | Keep the Python checker as an internal reference. Verify a compiled checker against the pinned shared contract and the three SDK examples. Preserve the check aliases. Release binaries as a free developer tool and keep the source private. |
+| 3 | Planned | New-project scaffolding with `ezmock init` (`-i`, `--init`) | Offer a small runnable route and synthetic success fixture, plus selectable extra scenarios. Support Android, iOS, Flutter and the native host resource locations of a KMP app. Allow explicit platform and destination overrides. Generated output passes the checker and produces the documented response on each host. |
+| 4 | Planned | Existing-project generation with `ezmock generate` (`-g`, `--generate`) | Start with one supported endpoint declaration and serializer combination end to end. Expand to Kotlin, Swift and Dart with published coverage. Associate discoverable methods and paths with response models, respect serialized field names and nesting, and generate deterministic synthetic examples. Preview the proposed files, identify uncertain mappings for developer review and preserve hand-edited fixtures on repeat runs. Verify against representative Jokerary endpoints. |
+| 5 | Planned | Open the SDK's scenario and inspection UI from host controls | Inventory the existing public presentation and session APIs first. Fill gaps so a host toolbar item, menu, chip or settings row can open the supplied sheet or inspector. Preserve the ready-made buttons and programmatic scenario selection. Demonstrate a custom entry point for both screens in each SDK and verify it uses the same session. |
+
+The checker is shared developer tooling. Generators use the same rules before writing output, and developers can run the checker independently after hand edits or in their own CI. Runtime validation stays in the SDKs for bundles loaded by an app. DTOs alone cannot establish endpoint paths, status codes, failure semantics or realistic business examples. The generator should surface those decisions to the developer.
+
+## Later priorities
+
+- [ ] **Broaden authoring support after the first generators ship.** Prioritize additional networking and serialization patterns using adoption evidence. Measure time to first working fixture, useful routes discovered and manual corrections on real projects.
+- [ ] **Extend simulation and diagnostics against concrete use cases.** Evaluate header/body matching, response templates, pagination, deterministic sequences and opt-in stateful simulation. Specify isolation and reset behavior before adding state. Track HTTPS, streaming, SSE, WebSockets and browser support separately. Consider OpenAPI import as another generator input and require explicit redaction rules before any recording feature. Give each accepted capability observable behavior, shared cases where applicable and a host demonstration before claiming parity.
+- [ ] **Make the dedicated KMP SDK decision last.** Revisit only after the preceding worthwhile features have shipped. Compare a small `commonMain` prototype in Jokerary with today's working Android/iOS host integrations. Measure duplicated setup and fixture packaging eliminated, shared tests enabled and the ongoing cost of another release and conformance matrix. Require client independence, native lifecycle and resource handling, and optional UI. A Ktor-specific wrapper alone does not justify a fourth SDK. Continue with the existing native hosts if the prototype shows insufficient benefit.
 
 ## Release evidence and CI
 
-| Area | Available evidence and remaining coverage |
-| --- | --- |
-| Android stable | Maintainer release records cover local API 24 and 37 verification, the official embedded-server profile, and an independent minified Maven consumer. The stable package was also verified in Jokerary. |
-| Apple stable | Local shared/socket checks ran on the iOS 18.6 simulator and macOS 27.2.1, including an independent SwiftPM consumer. The maintainer verified Jokerary on a physical iOS 16 device. This is adoption evidence at the iOS minimum. The macOS 13 minimum remains unverified. SwiftPM packages the privacy manifest for app-local scenario persistence. |
-| Flutter preview | The current Dart runtime has local preview checks on Android API 37, iOS 27.2 Simulator, and macOS 27.2.1. Linux and Windows runners and app branding are present. Builds and runtime checks on those hosts, minimum-version coverage, and clean host adoption of the independent package are still release work. |
-| KMP starter | The Android example builds and the starter includes JVM tests. CI is configured for JVM tests, the Android example build, and an iOS simulator framework build. Claim release support only after testing the chosen Kotlin targets and a clean consumer. |
-| Shared contract | V1 contains 90 response vectors, 55 rejection vectors, seven profiles, and 30 native test definitions. Official native loopback profiles are `android-http-server` and `ios-http-server`. The historical interceptor and Flutter adapter results apply to the implementations that produced them. Flutter's Dart listener needs its own evidence. |
+Historical native verification includes Android API 24 and 37 with a minified Maven consumer, an independent SwiftPM consumer, the iOS 18.6 simulator and Jokerary on a physical iOS 16 device. Flutter adoption includes Jokerary Flutter. Record Windows, Linux and minimum-OS execution evidence separately for the releases tested.
 
-Android and iOS CI build and package the SDKs. Flutter CI analyzes and builds the
-Android and iOS examples. Runtime, device, and conformance verification for these
-three SDKs is local. Spec CI validates its own schemas, corpus, tooling, and
-release bundle. The KMP starter retains its separate workflow.
-
-Local conformance uses immutable spec revisions. The Android and iOS SDK
-checkouts currently pin `1.0.0-rc.4` and `1.0.0-rc.5`, respectively, with
-result format 3. Update a pin only alongside evidence for the affected SDK and
-runtime. A package build, tag, or passing spec validator does not certify SDK
-execution. Record the SDK revision, spec pin, package identity, runtime, and
-any skipped or missing checks.
-
-## Priorities and next releases
-
-### P0 — Stable foundation and Flutter release readiness
-
-The V1 contract and both native stable releases are complete. Maintain their
-documented startup, ownership, scenario and inspection APIs, and observable
-fixture behavior. Introduce breaking changes with a major version and migration
-guidance. Refresh installation pages that still describe the native 1.0.0 versions
-as upcoming.
-
-The next distribution to evaluate is Flutter. Verify Linux and Windows on
-their own hosts, agree on the initial supported targets, and retain minimum
-OS and independent consumer evidence for those targets. Verify the standalone
-Dart package in a separate app, including Jokerary Flutter when its pin moves
-to the current runtime. Record conformance for the actual listener and exercise
-scenario persistence, shutdown, failures, and request inspection. When public
-distribution is approved, review package contents, publisher ownership and
-release notes, enable publication in the manifest, and complete a pub.dev dry
-run before publishing. Flutter Web remains deferred because browsers cannot
-bind this local HTTP listener.
-
-### P1 — Developer experience
-
-- Improve fixture validation and onboarding. A CLI or build helper could flag
-  invalid manifests, missing files, and route conflicts before app startup.
-- Improve accessibility and ergonomics of optional scenario and request controls.
-  Keep settings and fixture ownership appropriate to each host.
-- Reassess a dedicated Kotlin SDK after Flutter. Evaluate a platform-neutral
-  runtime or shared-code use case with demand beyond the native host integrations
-  before investing in the existing Ktor starter or committing to an artifact name.
-- Build the documentation site after SDK installation paths are stable. Link
-  to SDK guides, release notes, and examples to keep one maintainer source per SDK.
-
-### P2 — Advanced mocking
-
-Evaluate header and body matching, response templates, pagination, deterministic
-sequences, and opt-in stateful simulations. Specify precedence, isolation, and
-reset behavior before changing the contract. OpenAPI-based fixture generation
-and opt-in recording require explicit data handling and redaction rules.
-
-### P3 — Transport and platform research
-
-Evaluate embedded HTTPS/TLS, streaming, WebSockets, SSE, other protocols, and
-browser-specific mocking separately when demand justifies it. Current loopback
-HTTP behavior cannot verify TLS, certificates, pinning, DNS, proxies, or actual
-backend performance. Loopback restricts network exposure but does not authenticate
-other local processes. Use real integrations for transport and security testing.
+Keep local runtime verification and shared conformance evidence distinct from package builds. Verify affected behavior in the relevant examples and host apps. Each SDK retains its own packaging and publication workflow. The CLI's validation exit code also lets adopting teams choose when to check their fixtures.
 
 ## Independent release process
 
