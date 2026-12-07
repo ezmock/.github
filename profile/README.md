@@ -47,11 +47,10 @@ route or fixture and see how each change affects the response.
 
 ## EZMock CLI
 
-The standalone fixture-authoring tool starts with `ezmock check`, which
-validates route manifests and their JSON fixtures offline. The checker has been
-verified locally, and public binary downloads are pending. Planned commands
-include `ezmock init` for starter fixtures and `ezmock generate` for existing
-projects.
+Use `ezmock init` to create starter fixtures and `ezmock check` to validate
+route manifests and JSON fixtures offline. Both commands have been verified
+locally. Public binary downloads are planned for CLI 1.0.0. The planned
+`ezmock generate` command will help build fixtures from an existing project.
 
 ## Contribute and get help
 
