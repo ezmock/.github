@@ -15,11 +15,11 @@
 
 ## Choose your SDK
 
-| Platform | Use it with | Install |
-| --- | --- | --- |
-| **Android** | Jetpack Compose, XML Views, and KMP Android hosts. Keep OkHttp, Retrofit, Ktor, or your existing HTTP client. | [Android guide](https://ezmock.io/sdks/android) · [Maven Central](https://central.sonatype.com/artifact/io.ezmock/ezmock-android) |
-| **iOS** | Native iOS and KMP iOS hosts. Keep URLSession or pass the server URL to shared Kotlin networking code. | [iOS guide and SwiftPM setup](https://ezmock.io/sdks/ios). Package resolution follows the SDK repository's access settings. |
-| **Flutter** | Flutter apps on Android, iOS, macOS, Windows, and Linux. The SDK runs its own Dart server and works with Dio, `package:http`, and other Dart HTTP clients. | [Flutter guide](https://ezmock.io/sdks/flutter) · [`ezmock` on pub.dev](https://pub.dev/packages/ezmock) |
+| Platform | Stable version | Use it with | Install |
+| --- | --- | --- | --- |
+| **Android** | 1.2.0 | Jetpack Compose, XML Views, and KMP Android hosts. Keep OkHttp, Retrofit, Ktor, or your existing HTTP client. | [Android guide](https://ezmock.io/sdks/android) · [Maven Central](https://central.sonatype.com/artifact/io.ezmock/ezmock-android) |
+| **iOS** | 1.2.0 | Native iOS and KMP iOS hosts. Keep URLSession or pass the server URL to shared Kotlin networking code. | [iOS guide and SwiftPM setup](https://ezmock.io/sdks/ios). Package resolution follows the SDK repository's access settings. |
+| **Flutter** | 1.2.0 | Flutter apps on Android, iOS, macOS, Windows, and Linux. The SDK runs its own Dart server and works with Dio, `package:http`, and other Dart HTTP clients. | [Flutter guide](https://ezmock.io/sdks/flutter) · [`ezmock` on pub.dev](https://pub.dev/packages/ezmock) |
 
 For **Kotlin Multiplatform**, install the Android and iOS SDKs in their
 respective hosts and pass the returned URL to the shared HTTP client. A
@@ -29,7 +29,7 @@ standalone shared Kotlin SDK remains deferred.
 
 Bundle a `routes.json` manifest and JSON fixtures with your app, start EZMock
 in your development setup, and give the returned loopback URL to your
-existing HTTP client.
+existing HTTP client. With SDK 1.2.0, `baseUrl` is optional in `routes.json`.
 
 ```text
 App → existing HTTP client → embedded server on 127.0.0.1
@@ -38,19 +38,19 @@ App → existing HTTP client → embedded server on 127.0.0.1
 
 Exercise success, empty results, latency, HTTP errors, offline conditions, and
 timeouts using the same request and response code your app uses with its
-backend. The optional scenario picker selects from your configured scenarios.
-The request inspector shows requests received by the local server, including
-timing and response details.
+backend. Open the optional scenario picker and request inspector from your app's own
+controls. The picker lists your configured scenarios. The inspector shows
+requests received by the local server, including timing and response details.
 
 [Try the interactive walkthrough](https://ezmock.io/how-it-works) to edit a
 route or fixture and see how each change affects the response.
 
 ## EZMock CLI
 
-Use `ezmock init` to create starter fixtures and `ezmock check` to validate
-route manifests and JSON fixtures offline. Both commands have been verified
-locally. Public binary downloads are planned for CLI 1.0.0. The planned
-`ezmock generate` command will help build fixtures from an existing project.
+The CLI can scaffold a starter pack with `ezmock init`, generate fixtures for
+an HTTP route with `ezmock generate`, and validate manifests and JSON fixtures
+offline with `ezmock check`. A guided `ezmock` menu is next. Public binary
+downloads start with CLI 1.0.0.
 
 ## Contribute and get help
 
