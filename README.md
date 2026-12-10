@@ -1,3 +1,5 @@
 # EZMock community and organization profile
 
-This **special `.github` repository** holds [the organization profile](profile/README.md) and default community files for the [ezMock GitHub organization](https://github.com/ezmock). Its defaults apply across EZMock repositories unless overridden. There is no SDK code here.
+The EZMock Team maintains the [organization profile](profile/README.md), [roadmap](ROADMAP.md), and default community files here. These defaults apply across repositories in the [ezMock GitHub organization](https://github.com/ezmock) unless a repository provides its own.
+
+Find SDK adoption guides and the interactive walkthrough on the [EZMock website](https://ezmock.io/). Get the CLI from the [public releases](https://ezmock.io/cli).

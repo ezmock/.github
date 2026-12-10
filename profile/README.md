@@ -10,7 +10,8 @@
 <p align="center">
   <a href="https://ezmock.io/">Website</a> ·
   <a href="https://ezmock.io/sdks">SDK guides</a> ·
-  <a href="https://ezmock.io/how-it-works">Interactive walkthrough</a>
+  <a href="https://ezmock.io/how-it-works">Interactive walkthrough</a> ·
+  <a href="https://ezmock.io/cli">EZMock CLI</a>
 </p>
 
 ## Choose your SDK
@@ -47,10 +48,16 @@ route or fixture and see how each change affects the response.
 
 ## EZMock CLI
 
-The CLI can scaffold a starter pack with `ezmock init`, generate fixtures for
-an HTTP route with `ezmock generate`, and validate manifests and JSON fixtures
-offline with `ezmock check`. A guided `ezmock` menu is next. Public binary
-downloads start with CLI 1.0.0.
+EZMock CLI 1.0.0 prepares mock HTTP fixtures offline for Android, iOS, Kotlin
+Multiplatform, and Flutter. Run `ezmock` in your project to open the guided
+session or use `ezmock init`, `ezmock generate`, and `ezmock check` directly.
+Run `ezmock -h` for the full manual.
+
+- **macOS** — Run `brew install ezmock/tap/ezmock` or download an archive for Apple Silicon or Intel.
+- **Linux** — Download a `.deb` for Debian or Ubuntu, or a tar archive for other distributions. Both formats support x64 and ARM64.
+- **Windows** — Download and extract the x64 or ARM64 ZIP, then run `.\ezmock.exe -h` from PowerShell.
+
+[Download the latest stable release and SHA-256 checksums](https://github.com/ezmock/homebrew-tap/releases/latest)
 
 ## Contribute and get help
 
@@ -58,5 +65,4 @@ downloads start with CLI 1.0.0.
 - Get help with an integration or report a security issue privately. [Support](https://ezmock.io/contact?topic=support) · [Security reports](https://ezmock.io/contact?topic=security)
 - Support SDK development, examples, and documentation. [Donate](https://ezmock.io/donate)
 
-The EZMock SDKs are licensed under Apache-2.0. Maintained by
-[ezSoft Technologies Inc.](https://github.com/ezsoft-tech).
+The EZMock Team maintains the project. The SDKs are licensed under Apache-2.0.
