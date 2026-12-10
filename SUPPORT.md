@@ -1,7 +1,5 @@
 # Support
 
-- Questions about route syntax or mock behavior: [ezmock-spec issues](https://github.com/ezmock/ezmock-spec/issues)
-- Android / Swift / KMP / Flutter SDK problems: open an issue in that SDK repository with versions, reproduction steps and **redacted** mock fixtures.
-- Security-sensitive reports: use private vulnerability reporting, not public issues.
-
-Projects are in their initial starter stage and no enterprise support SLA exists.
+- For SDK or CLI questions, contact The EZMock Team through [Support](https://ezmock.io/contact?topic=support).
+- For a bug, include the platform, SDK or CLI version, steps to reproduce, and sanitized fixtures. Use the [bug report guide](https://ezmock.io/contribute#report-a-bug).
+- For a security issue, use [private security reporting](https://ezmock.io/contact?topic=security).
