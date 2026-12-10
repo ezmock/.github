@@ -2,6 +2,6 @@
 
 EZMock is a development-oriented HTTP simulation library. Its mock SDKs can bypass real network transport **only when developers explicitly configure them**; do not enable them in production by accident.
 
-Before a public security contact email is activated, use the affected repository's **GitHub private vulnerability reporting** feature (Settings → Code security → Private vulnerability reporting). Do not publish exploitable vulnerabilities as public issues.
+Report security issues privately to The EZMock Team. Include the affected version or commit, steps to reproduce using sanitized data, and the security impact. [Private security reporting](https://ezmock.io/contact?topic=security)
 
-Report affected version/commit, the reproduction, and security impact. Maintainers will coordinate fixes, disclosure, and advisory publication when appropriate. No response SLAs are promised for this starter phase.
+The EZMock Team coordinates fixes, disclosure, and advisories where appropriate.
