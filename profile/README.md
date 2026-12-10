@@ -53,11 +53,16 @@ Multiplatform, and Flutter. Run `ezmock` in your project to open the guided
 session or use `ezmock init`, `ezmock generate`, and `ezmock check` directly.
 Run `ezmock -h` for the full manual.
 
-- **macOS** — Run `brew install ezmock/tap/ezmock` or download an archive for Apple Silicon or Intel.
-- **Linux** — Download a `.deb` for Debian or Ubuntu, or a tar archive for other distributions. Both formats support x64 and ARM64.
-- **Windows** — Download and extract the x64 or ARM64 ZIP, then run `.\ezmock.exe -h` from PowerShell.
+Install with Node.js 22 or newer on macOS, Linux, or Windows:
 
-[Download the latest stable release and SHA-256 checksums](https://github.com/ezmock/homebrew-tap/releases/latest)
+```sh
+npm install -g @ezmock/ezmock
+ezmock --version
+```
+
+On macOS, you can also run `brew install ezmock/tap/ezmock`.
+
+[CLI installation guide](https://ezmock.io/cli) · [npm package](https://www.npmjs.com/package/@ezmock/ezmock)
 
 ## Contribute and get help
 
