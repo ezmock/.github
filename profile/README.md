@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="https://ezmock.io/brand/ezmock-mark.svg" alt="" width="64" align="absmiddle" />&nbsp;EZMock
+  <img src="https://ezmock.io/brand/ezmock-mark.svg" alt="" width="64"/>&nbsp;EZMock
 </h1>
 <p align="center"><strong>Mock APIs. Build independently.</strong></p>
 <p align="center">
