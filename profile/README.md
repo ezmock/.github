@@ -14,6 +14,17 @@
   <a href="https://ezmock.io/cli">EZMock CLI</a>
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Kotlin-27292F?style=flat-square&amp;logo=kotlin&amp;logoColor=A78BFA" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Swift-27292F?style=flat-square&amp;logo=swift&amp;logoColor=FA7343" alt="Swift" />
+  <img src="https://img.shields.io/badge/Dart-27292F?style=flat-square&amp;logo=dart&amp;logoColor=5AB7F5" alt="Dart" />
+  <img src="https://img.shields.io/badge/Flutter-27292F?style=flat-square&amp;logo=flutter&amp;logoColor=54C5F8" alt="Flutter" />
+  <img src="https://img.shields.io/badge/Go-27292F?style=flat-square&amp;logo=go&amp;logoColor=00ADD8" alt="Go" />
+  <img src="https://img.shields.io/badge/Nuxt-27292F?style=flat-square&amp;logo=nuxt&amp;logoColor=00DC82" alt="Nuxt" />
+  <img src="https://img.shields.io/badge/TypeScript-27292F?style=flat-square&amp;logo=typescript&amp;logoColor=60A5FA" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Python-27292F?style=flat-square&amp;logo=python&amp;logoColor=FFD43B" alt="Python" />
+</p>
+
 ## Choose your SDK
 
 | Platform | Stable version | Use it with | Install |
